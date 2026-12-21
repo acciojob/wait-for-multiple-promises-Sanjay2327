@@ -58,13 +58,14 @@ const promise3 = () => {
 
 Promise.all([promise1(), promise2(), promise3()])
     .then((data) => {
-        document.getElementById("loading")?.remove();
+        
         const total = Math.max(...data) / 1000 ;
         body.innerHTML +=
             `<tr>
                 <td>Total</td>
                 <td>${total}</td>
             </tr>`
+		document.getElementById("loading")?.remove();
     })
     .catch((err) => err);
 
