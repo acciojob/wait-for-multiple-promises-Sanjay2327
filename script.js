@@ -12,11 +12,10 @@ const promise1 = () => {
     return new Promise((resolve) => {
 
         setTimeout(() => {
-            document.getElementById("loading")?.remove();
             body.innerHTML +=
                 `<tr>
                 <td>Promise 1</td>
-                <td>${randomDelay1}</td>
+                <td>${(randomDelay1 / 1000).toFixed(3)}</td>
             </tr>`
             resolve(randomDelay1)
         }, randomDelay1);
@@ -29,11 +28,10 @@ const promise2 = () => {
     let randomDelay2 = Math.floor(Math.random() * (max - min + 1)) + min;
     return new Promise((resolve) => {
         setTimeout(() => {
-            document.getElementById("loading")?.remove();
             body.innerHTML +=
                 `<tr>
                 <td>Promise 2</td>
-                <td>${randomDelay2}</td>
+                <td>${(randomDelay2 / 1000).toFixed(3)}</td>
             </tr>`
             resolve(randomDelay2)
         }, randomDelay2);
@@ -46,11 +44,10 @@ const promise3 = () => {
     let randomDelay3 = Math.floor(Math.random() * (max - min + 1)) + min;
     return new Promise((resolve) => {
         setTimeout(() => {
-            document.getElementById("loading")?.remove();
             body.innerHTML +=
                 `<tr>
                 <td>Promise 3</td>
-                <td>${randomDelay3}</td>
+                <td>${(randomDelay3 / 1000).toFixed(3)}</td>
             </tr>`
             resolve(randomDelay3)
         }, randomDelay3);
@@ -61,11 +58,13 @@ const promise3 = () => {
 
 Promise.all([promise1(), promise2(), promise3()])
     .then((data) => {
-        const total = data[0] + data[1] + data[2]
+        document.getElementById("loading")?.remove();
+        const total = Math.max(...data) / 1000 ;
         body.innerHTML +=
             `<tr>
                 <td>Total</td>
-                <td>${total/1000}</td>
+                <td>${total}</td>
             </tr>`
     })
     .catch((err) => err);
+
