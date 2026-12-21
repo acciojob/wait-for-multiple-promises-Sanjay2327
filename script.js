@@ -14,8 +14,8 @@ const promise1 = () => {
         setTimeout(() => {
             body.innerHTML +=
                 `<tr>
-                <td>Promise 1</td>
-                <td>${(randomDelay1 / 1000).toFixed(3)}</td>
+                <th>Promise 1</th>
+                <th>${(randomDelay1 / 1000).toFixed(3)}</th>
             </tr>`
             resolve(randomDelay1)
         }, randomDelay1);
@@ -30,8 +30,8 @@ const promise2 = () => {
         setTimeout(() => {
             body.innerHTML +=
                 `<tr>
-                <td>Promise 2</td>
-                <td>${(randomDelay2 / 1000).toFixed(3)}</td>
+                <th>Promise 2</th>
+                <th>${(randomDelay2 / 1000).toFixed(3)}</th>
             </tr>`
             resolve(randomDelay2)
         }, randomDelay2);
@@ -46,8 +46,8 @@ const promise3 = () => {
         setTimeout(() => {
             body.innerHTML +=
                 `<tr>
-                <td>Promise 3</td>
-                <td>${(randomDelay3 / 1000).toFixed(3)}</td>
+                <th>Promise 3</th>
+                <th>${(randomDelay3 / 1000).toFixed(3)}</th>
             </tr>`
             resolve(randomDelay3)
         }, randomDelay3);
@@ -58,14 +58,14 @@ const promise3 = () => {
 
 Promise.all([promise1(), promise2(), promise3()])
     .then((data) => {
-        
         const total = Math.max(...data) / 1000 ;
         body.innerHTML +=
             `<tr>
                 <td>Total</td>
                 <td>${total}</td>
             </tr>`
-		document.getElementById("loading")?.remove();
+        document.getElementById("loading")?.remove();
+        
     })
     .catch((err) => err);
 
